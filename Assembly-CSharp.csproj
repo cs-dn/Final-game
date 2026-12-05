@@ -54,10 +54,12 @@
     <Compile Include="Assets\Scripts\LevelGoal.cs" />
     <Compile Include="Assets\Character\character Prefab\ReadMe.cs" />
     <Compile Include="Assets\Character\Script\TopDownCameraFollow.cs" />
+    <Compile Include="Assets\Character\Script\VehicleInteraction.cs" />
     <Compile Include="Assets\TutorialInfo\Scripts\Readme.cs" />
     <Compile Include="Assets\Scripts\DronePatrol.cs" />
     <Compile Include="Assets\Scripts\LevelCompleteMenu.cs" />
     <Compile Include="Assets\Scripts\DeathBox.cs" />
+    <Compile Include="Assets\Character\Script\VehicleController.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />

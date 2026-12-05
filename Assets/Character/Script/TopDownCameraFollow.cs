@@ -72,4 +72,12 @@ public class TopDownCameraFollow : MonoBehaviour
         Vector3 lookTarget = target.position + Vector3.up * lookHeight;
         transform.rotation = Quaternion.LookRotation(lookTarget - transform.position);
     }
+
+
+    public void SetTarget(Transform newTarget)
+    {
+        target = newTarget;
+        followVelocity = Vector3.zero;
+    }
+
 }
