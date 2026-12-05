@@ -121,4 +121,42 @@ public class VehicleInteraction : MonoBehaviour
         if (cameraFollow != null)
             cameraFollow.SetTarget(transform);
     }
+
+
+    public void RespawnAt(Transform respawnPoint)
+    {
+        if (respawnPoint == null)
+            return;
+
+        if (isInVehicle && vehicle != null)
+        {
+            // Move the entire vehicle so the player
+            // arrives at the respawn position.
+            Vector3 offset = respawnPoint.position - transform.position;
+
+            vehicle.position += offset;
+
+            // Reset camera follow smoothing.
+            if (cameraFollow != null)
+                cameraFollow.SetTarget(vehicle);
+        }
+        else
+        {
+            // Normal player respawn.
+            bool controllerWasEnabled =
+                characterController != null &&
+                characterController.enabled;
+
+            if (characterController != null)
+                characterController.enabled = false;
+
+            transform.position = respawnPoint.position;
+
+            if (characterController != null)
+                characterController.enabled = controllerWasEnabled;
+
+            if (cameraFollow != null)
+                cameraFollow.SetTarget(transform);
+        }
+    }
 }
